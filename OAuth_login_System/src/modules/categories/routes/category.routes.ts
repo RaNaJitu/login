@@ -15,37 +15,37 @@ export async function categoryRoutes(fastify: FastifyInstance): Promise<void> {
 
   fastify.get('/categories', {
     preHandler: [authenticate, requireViewer],
-  }, async (request, reply) => {
+  }, async (request: any, reply) => {
     await categoryController.getCategories(request, reply);
   });
 
   fastify.get('/categories/:id', {
     preHandler: [authenticate, requireViewer],
-  }, async (request, reply) => {
+  }, async (request: any, reply) => {
     await categoryController.getCategory(request, reply);
   });
 
   fastify.get('/categories/slug/:slug', {
     preHandler: [authenticate, requireViewer],
-  }, async (request, reply) => {
+  }, async (request: any, reply) => {
     await categoryController.getCategoryBySlug(request, reply);
   });
 
   fastify.post('/categories', {
     preHandler: [authenticate, requireEditor],
-  }, async (request, reply) => {
+  }, async (request: any, reply) => {
     await categoryController.createCategory(request, reply);
   });
 
   fastify.put('/categories/:id', {
     preHandler: [authenticate, requireEditor],
-  }, async (request, reply) => {
+  }, async (request: any, reply) => {
     await categoryController.updateCategory(request, reply);
   });
 
   fastify.delete('/categories/:id', {
     preHandler: [authenticate, requireAdmin],
-  }, async (request, reply) => {
+  }, async (request: any, reply) => {
     await categoryController.deleteCategory(request, reply);
   });
 }

@@ -3,7 +3,12 @@ import { Article, User, Category } from '@prisma/client';
 import { PaginationParams, normalizePagination, createPaginatedResult } from '@/shared/utils/pagination';
 
 export interface ArticleWithRelations extends Article {
-  author: User;
+  author: {
+    id: string;
+    email: string;
+    firstName: string | null;
+    lastName: string | null;
+  };
   category: Category | null;
 }
 

@@ -1,6 +1,13 @@
 import { FastifyRequest, FastifyReply } from 'fastify';
 import { UnauthorizedError } from '@/shared/errors/app-error';
-import { AuthenticatedRequest } from './rbac.middleware';
+
+export interface AuthenticatedRequest extends Omit<FastifyRequest, 'user'> {
+  user?: {
+    userId: string;
+    email: string;
+    role: string;
+  };
+}
 
 /**
  * JWT authentication middleware

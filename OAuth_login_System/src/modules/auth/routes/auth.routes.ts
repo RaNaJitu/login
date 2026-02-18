@@ -19,7 +19,7 @@ export async function authRoutes(fastify: FastifyInstance): Promise<void> {
     await authController.initiateOAuth(request, reply);
   });
 
-  fastify.get('/auth/oauth/callback', async (request, reply) => {
+  fastify.get('/auth/oauth/callback', async (request: any, reply) => {
     await authController.oauthCallback(request, reply);
   });
 
@@ -28,7 +28,7 @@ export async function authRoutes(fastify: FastifyInstance): Promise<void> {
     await authController.initiateSAML(request, reply);
   });
 
-  fastify.post('/auth/saml/callback', async (request, reply) => {
+  fastify.post('/auth/saml/callback', async (request: any, reply) => {
     await authController.samlCallback(request, reply);
   });
 

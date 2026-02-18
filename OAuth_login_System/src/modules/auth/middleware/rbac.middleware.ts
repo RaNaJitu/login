@@ -1,14 +1,7 @@
 import { FastifyRequest, FastifyReply } from 'fastify';
 import { ForbiddenError } from '@/shared/errors/app-error';
 import { RoleType } from '@prisma/client';
-
-export interface AuthenticatedRequest extends FastifyRequest {
-  user?: {
-    userId: string;
-    email: string;
-    role: string;
-  };
-}
+import { AuthenticatedRequest } from './auth.middleware';
 
 /**
  * Role-based access control middleware

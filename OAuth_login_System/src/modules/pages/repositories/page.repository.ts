@@ -3,7 +3,12 @@ import { Page, User } from '@prisma/client';
 import { PaginationParams, normalizePagination, createPaginatedResult } from '@/shared/utils/pagination';
 
 export interface PageWithAuthor extends Page {
-  author: User;
+  author: {
+    id: string;
+    email: string;
+    firstName: string | null;
+    lastName: string | null;
+  };
 }
 
 /**

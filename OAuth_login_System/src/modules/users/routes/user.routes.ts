@@ -15,13 +15,13 @@ export async function userRoutes(fastify: FastifyInstance): Promise<void> {
 
   fastify.get('/users', {
     preHandler: [authenticate, requireViewer],
-  }, async (request, reply) => {
+  }, async (request: any, reply) => {
     await userController.getUsers(request, reply);
   });
 
   fastify.get('/users/:id', {
     preHandler: [authenticate, requireViewer],
-  }, async (request, reply) => {
+  }, async (request: any, reply) => {
     await userController.getUser(request, reply);
   });
 }

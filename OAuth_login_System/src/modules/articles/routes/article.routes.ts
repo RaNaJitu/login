@@ -15,37 +15,37 @@ export async function articleRoutes(fastify: FastifyInstance): Promise<void> {
 
   fastify.get('/articles', {
     preHandler: [authenticate, requireViewer],
-  }, async (request, reply) => {
+  }, async (request: any, reply) => {
     await articleController.getArticles(request, reply);
   });
 
   fastify.get('/articles/:id', {
     preHandler: [authenticate, requireViewer],
-  }, async (request, reply) => {
+  }, async (request: any, reply) => {
     await articleController.getArticle(request, reply);
   });
 
   fastify.get('/articles/slug/:slug', {
     preHandler: [authenticate, requireViewer],
-  }, async (request, reply) => {
+  }, async (request: any, reply) => {
     await articleController.getArticleBySlug(request, reply);
   });
 
   fastify.post('/articles', {
     preHandler: [authenticate, requireEditor],
-  }, async (request, reply) => {
+  }, async (request: any, reply) => {
     await articleController.createArticle(request, reply);
   });
 
   fastify.put('/articles/:id', {
     preHandler: [authenticate, requireEditor],
-  }, async (request, reply) => {
+  }, async (request: any, reply) => {
     await articleController.updateArticle(request, reply);
   });
 
   fastify.delete('/articles/:id', {
     preHandler: [authenticate, requireEditor],
-  }, async (request, reply) => {
+  }, async (request: any, reply) => {
     await articleController.deleteArticle(request, reply);
   });
 }

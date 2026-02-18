@@ -57,7 +57,7 @@ export class OAuthAuthProvider implements AuthProvider {
         throw new Error(`Token exchange failed: ${tokenResponse.statusText}`);
       }
 
-      const tokenData = await tokenResponse.json();
+      const tokenData = await tokenResponse.json() as { access_token: string };
       const accessToken = tokenData.access_token;
 
       // Fetch user profile using access token
@@ -71,14 +71,23 @@ export class OAuthAuthProvider implements AuthProvider {
         throw new Error(`User info fetch failed: ${userInfoResponse.statusText}`);
       }
 
-      const userInfo = await userInfoResponse.json();
+      const userInfo = await userInfoResponse.json() as {
+        email?: string;
+        sub?: string;
+        given_name?: string;
+        first_name?: string;
+        family_name?: string;
+        last_name?: string;
+        name?: string;
+        id?: string;
+      };
 
       // Normalize user profile (OpenID Connect standard fields)
       return {
-        email: userInfo.email || userInfo.sub,
+        email: userInfo.email || userInfo.sub || '',
         firstName: userInfo.given_name || userInfo.first_name || userInfo.name?.split(' ')[0],
         lastName: userInfo.family_name || userInfo.last_name || userInfo.name?.split(' ').slice(1).join(' '),
-        externalId: userInfo.sub || userInfo.id || userInfo.email,
+        externalId: userInfo.sub || userInfo.id || userInfo.email || '',
         provider: 'oauth',
       };
     } catch (error) {
